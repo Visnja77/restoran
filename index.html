@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Table — Dobra hrana. Dobra vatra. Dobro društvo.</title>
+<meta name="description" content="An old table, a warm fire and a reason to stay. Fire-cooked food, seasonal ingredients and long dinners at Ember & Table.">
+<meta name="theme-color" content="#16110c">
+<meta property="og:title" content="Ember & Table">
+<meta property="og:description" content="Good food. Good fire. Good company.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316110c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c6a35a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     GRAPHITE ILLUSTRATION SPRITE  (hand-drawn pencil line art)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pencil" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.021" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"
+        xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- FLAME -->
+  <symbol id="ill-flame" viewBox="0 0 120 130">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.7"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M62 12 C 70 34 92 46 84 74 C 79 96 46 100 40 78 C 34 60 50 50 54 34
+               C 56 46 66 50 62 62 C 74 54 66 34 62 12 Z"/>
+      <path d="M60 58 C 66 66 65 78 58 86 C 52 80 52 70 58 62"/>
+      <path d="M38 96 C 48 108 74 108 84 96" stroke-width="1.3" opacity=".7"/>
+    </g>
+  </symbol>
+
+  <!-- WINE BOTTLE -->
+  <symbol id="ill-bottle" viewBox="0 0 80 200">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.6"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 14 h12 v4 l1 22 c9 6 13 16 13 30 v104 c0 6-4 10-10 10 H30
+               c-6 0-10-4-10-10 V70 c0-14 4-24 13-30 l1-22 z"/>
+      <line x1="33" y1="20" x2="47" y2="20"/>
+      <path d="M22 96 h36 v42 h-36 z" opacity=".85"/>
+      <line x1="30" y1="108" x2="50" y2="108" stroke-width="1.1" opacity=".6"/>
+      <line x1="28" y1="118" x2="52" y2="118" stroke-width="1.1" opacity=".6"/>
+      <line x1="31" y1="128" x2="49" y2="128" stroke-width="1.1" opacity=".6"/>
+    </g>
+  </symbol>
+
+  <!-- WINE GLASS -->
+  <symbol id="ill-glass" viewBox="0 0 90 190">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.6"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 20 C 22 66 32 92 45 96 C 58 92 68 66 68 20 Z"/>
+      <path d="M24 40 C 34 50 56 50 66 40" stroke-width="1.1" opacity=".55"/>
+      <line x1="45" y1="96" x2="45" y2="158"/>
+      <path d="M26 168 C 34 160 56 160 64 168"/>
+      <path d="M26 168 C 34 174 56 174 64 168" opacity=".8"/>
+    </g>
+  </symbol>
+
+  <!-- STEAK / RIBEYE -->
+  <symbol id="ill-steak" viewBox="0 0 160 130">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.7"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 30 C 78 12 128 20 140 46 C 150 68 132 100 96 108
+               C 60 116 22 100 18 72 C 15 50 22 40 40 30 Z"/>
+      <path d="M52 44 C 82 32 116 38 126 56 C 133 70 120 90 94 96
+               C 66 102 40 90 38 70 C 37 56 42 50 52 44 Z" stroke-width="1.1" opacity=".55"/>
+      <path d="M112 52 C 128 50 134 62 128 74 C 122 84 108 84 104 74
+               C 101 66 104 54 112 52 Z" stroke-width="1.3" opacity=".8"/>
+      <line x1="46" y1="66" x2="70" y2="60" stroke-width="1" opacity=".4"/>
+      <line x1="50" y1="78" x2="76" y2="72" stroke-width="1" opacity=".4"/>
+      <line x1="60" y1="88" x2="84" y2="82" stroke-width="1" opacity=".4"/>
+    </g>
+  </symbol>
+
+  <!-- FORK & KNIFE -->
+  <symbol id="ill-cutlery" viewBox="0 0 120 200">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.6"
+       stroke-linecap="round" stroke-linejoin="round">
+      <!-- fork -->
+      <path d="M30 16 v40 M40 16 v40 M50 16 v40"/>
+      <path d="M28 56 c0 8 5 12 12 13 M52 56 c0 8-5 12-12 13"/>
+      <path d="M40 82 v100"/>
+      <!-- knife -->
+      <path d="M86 16 C 96 30 96 66 92 84 l-6 0 V16 Z"/>
+      <path d="M86 84 v98"/>
+    </g>
+  </symbol>
+
+  <!-- COW (side profile) -->
+  <symbol id="ill-cow" viewBox="0 0 200 150">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.7"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 60 C 30 46 34 40 42 42 C 44 34 52 34 54 42
+               C 66 40 82 42 96 44 C 120 40 150 42 168 54
+               C 178 60 182 72 176 82 C 178 92 176 100 170 102
+               L 168 120 M150 104 l-2 18 M78 108 l0 16 M56 96 l-2 24"/>
+      <path d="M36 60 C 30 74 30 92 40 100 C 48 106 60 108 78 108
+               C 110 110 140 108 170 102"/>
+      <path d="M40 44 C 34 38 30 40 32 46 M50 40 C 46 32 42 34 44 42"/>
+      <path d="M168 54 C 176 48 184 50 182 58 C 180 64 172 62 170 56"/>
+      <path d="M160 49 C 157 42 154 39 151 37 M173 50 C 176 44 180 41 184 40" stroke-width="1.4"/>
+      <circle cx="164" cy="66" r="1.6" fill="currentColor" stroke="none"/>
+      <path d="M96 60 c8 0 8 8 0 8 c-8 0-8-8 0-8" stroke-width="1.1" opacity=".5"/>
+      <path d="M120 66 c10 0 10 10 0 10 c-10 0-10-10 0-10" stroke-width="1.1" opacity=".5"/>
+      <path d="M40 100 c4 8 4 14 0 20" stroke-width="1.3"/>
+    </g>
+  </symbol>
+
+  <!-- OLD RESTAURANT HOUSE -->
+  <symbol id="ill-house" viewBox="0 0 200 190">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.7"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 74 L100 26 L172 74"/>
+      <path d="M40 70 v96 h120 v-96"/>
+      <path d="M148 46 v14 h12 v22" />
+      <!-- door -->
+      <path d="M84 166 v-46 c0-9 32-9 32 0 v46"/>
+      <line x1="100" y1="120" x2="100" y2="166" opacity=".5"/>
+      <!-- windows -->
+      <rect x="52" y="98" width="20" height="26" rx="1"/>
+      <rect x="128" y="98" width="20" height="26" rx="1"/>
+      <line x1="62" y1="98" x2="62" y2="124" opacity=".5"/>
+      <line x1="138" y1="98" x2="138" y2="124" opacity=".5"/>
+      <!-- hanging sign -->
+      <path d="M40 92 h-16 v18 h16 M28 92 v-6"/>
+      <line x1="10" y1="110" x2="34" y2="110" opacity=".4"/>
+      <!-- roof shading -->
+      <line x1="46" y1="72" x2="92" y2="42" stroke-width="1" opacity=".35"/>
+      <line x1="70" y1="70" x2="108" y2="45" stroke-width="1" opacity=".35"/>
+      <line x1="110" y1="45" x2="150" y2="70" stroke-width="1" opacity=".35"/>
+    </g>
+  </symbol>
+
+  <!-- HERB SPRIG -->
+  <symbol id="ill-herb" viewBox="0 0 120 160">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.5"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 150 C 58 110 60 70 66 30"/>
+      <path d="M66 40 C 84 30 96 34 96 20 C 82 18 70 24 66 40 Z"/>
+      <path d="M64 62 C 46 54 34 58 34 44 C 48 42 60 48 64 62 Z"/>
+      <path d="M63 84 C 82 76 94 80 94 66 C 80 64 68 70 63 84 Z"/>
+      <path d="M62 106 C 44 98 32 102 32 88 C 46 86 58 92 62 106 Z"/>
+      <path d="M64 26 C 66 18 72 16 74 10" opacity=".7"/>
+    </g>
+  </symbol>
+
+  <!-- TABLE SETTING (plate + cutlery) -->
+  <symbol id="ill-plate" viewBox="0 0 200 160">
+    <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.6"
+       stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="100" cy="82" rx="48" ry="42"/>
+      <ellipse cx="100" cy="82" rx="34" ry="29" opacity=".55"/>
+      <!-- fork -->
+      <path d="M34 34 v22 M40 34 v22 M46 34 v22"/>
+      <path d="M32 56 c0 6 4 9 8 9 M48 56 c0 6-4 9-8 9"/>
+      <path d="M40 65 v58"/>
+      <!-- knife -->
+      <path d="M160 34 c8 10 8 34 5 46 l-5 0 V34 Z"/>
+      <path d="M162 80 v43"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">Ember <span class="amp">&amp;</span> Table</a>
+  <nav>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#menu" data-i18n="nav.menu">Meni</a></li>
+      <li><a href="#story" data-i18n="nav.story">Priča</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Galerija</a></li>
+      <li><a href="#reserve" data-i18n="nav.reservations">Rezervacije</a></li>
+    </ul>
+  </nav>
+  <div class="nav__lang" role="group" aria-label="Language / Jezik">
+    <button type="button" class="lang-btn is-active" data-lang="sr" aria-pressed="true">SR</button>
+    <span class="nav__lang-sep" aria-hidden="true">/</span>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <button class="nav__toggle" id="navToggle" aria-label="Meni" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__media" data-parallax="0.22"></div>
+    <div class="hero__inner wrap">
+      <p class="eyebrow" data-reveal data-i18n="hero.eyebrow">Uz vatru i sto</p>
+      <h1 data-reveal style="--d:120ms" data-i18n="hero.h1">Dobra hrana.<br>Dobra <span class="em">vatra</span>.<br>Dobro društvo.</h1>
+      <p class="hero__sub" data-reveal style="--d:320ms" data-i18n="hero.sub">Stari sto, topla vatra i razlog da ostaneš.</p>
+    </div>
+    <svg class="ill hero__ill" data-reveal style="--d:520ms"><use href="#ill-flame"/></svg>
+    <div class="hero__scroll"><span data-i18n="hero.scroll">Skroluj</span><span class="bar"></span></div>
+  </section>
+
+  <!-- 2 · INTRODUCTION -->
+  <section class="section section--light intro">
+    <div class="wrap intro__grid">
+      <div class="intro__lead" data-reveal>
+        <p class="eyebrow" data-i18n="intro.eyebrow">Kuća</p>
+        <h2 data-i18n="intro.h2">Dođi zbog hrane.<br>Ostani zbog <span class="em">priče</span>.</h2>
+      </div>
+      <div class="intro__body">
+        <p data-reveal style="--d:120ms" data-i18n="intro.p1">Ember &amp; Table je počeo od jedne ideje — da se dobro veče gradi polako. Oko otvorene vatre, uz hranu koja ne žuri, sa ljudima kojima nigde drugde nije lepše.</p>
+        <p data-reveal style="--d:220ms" data-i18n="intro.p2">Kuvamo u ritmu godišnjih doba i svojim rukama. Meso na žaru, hleb iz peći, povrće iz bašte. Ništa na brzinu, ništa bačeno. Samo stari sto postavljen za dugu, nežurnu večeru.</p>
+        <svg class="ill intro__ill ill--float" style="--o:.6"><use href="#ill-cow"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · FIRE — sticky pinned sequence -->
+  <section class="pin" id="fire" aria-label="From fire to table">
+    <div class="pin__media">
+      <div class="pin__img"></div>
+      <div class="pin__scrim"></div>
+      <svg class="ill pin__ill ill--float" style="--o:.5"><use href="#ill-flame"/></svg>
+    </div>
+    <div class="pin__lines wrap">
+      <div class="pin__line pin__line--head" data-reveal>
+        <p class="eyebrow" data-i18n="fire.eyebrow">Žar</p>
+        <h2 data-i18n="fire.h2">Od vatre<br>do <span class="em">stola</span>.</h2>
+      </div>
+      <p class="pin__line" data-reveal data-i18n="fire.l1">Vatra se pali mnogo pre nego što stigne prvi gost.</p>
+      <p class="pin__line" data-reveal data-i18n="fire.l2">Ništa se ne ubrzava — žar diktira ritam večeri.</p>
+      <p class="pin__line" data-reveal data-i18n="fire.l3">Dok sedneš, cela sala već miriše na nju.</p>
+    </div>
+  </section>
+
+  <!-- 4 · MENU -->
+  <section class="section menu" id="menu">
+    <div class="wrap menu__head" data-reveal>
+      <p class="eyebrow" data-i18n="menu.eyebrow">Kratak meni, dobro skuvan</p>
+      <h2 data-i18n="menu.h2">Šta je na stolu</h2>
+    </div>
+    <div class="wrap menu__grid">
+      <div class="menu__col" data-reveal>
+        <h3 data-i18n="menu.c1h">Sa vatre <span class="ix">01</span></h3>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d1n">Ribeye na žaru</span><span class="dish__desc" data-i18n="menu.d1d">Suvo zreo, so i dim</span></div>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d2n">Jagnjetina sa žara</span><span class="dish__desc" data-i18n="menu.d2d">Polako na žaru, divlje trave</span></div>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d3n">Kućni stek</span><span class="dish__desc" data-i18n="menu.d3d">Komad dana, otvoreni plamen</span></div>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d4n">Sezonsko povrće</span><span class="dish__desc" data-i18n="menu.d4d">Pečeno na žaru, iz bašte</span></div>
+      </div>
+
+      <div class="menu__photo" data-reveal style="--d:120ms" role="img" data-i18n-aria="menu.photo" aria-label="Meso sa žara i povrće na rustičnom stolu"></div>
+
+      <div class="menu__col" data-reveal style="--d:80ms">
+        <h3 data-i18n="menu.c2h">Iz kuhinje <span class="ix">02</span></h3>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d5n">Sezonsko predjelo</span><span class="dish__desc" data-i18n="menu.d5d">Ono što je jutro donelo</span></div>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d6n">Domaća pasta</span><span class="dish__desc" data-i18n="menu.d6d">Razvijena i sečena rukom</span></div>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d7n">Sporo kuvano jelo</span><span class="dish__desc" data-i18n="menu.d7d">Satima u peći, vredi čekanja</span></div>
+
+        <h3 style="margin-top:2.8rem" data-i18n="menu.c3h">Iz podruma <span class="ix">03</span></h3>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d8n">Odabrana crvena vina</span><span class="dish__desc" data-i18n="menu.d8d">Kratka, poštena lista</span></div>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d9n">Lokalna vina</span><span class="dish__desc" data-i18n="menu.d9d">Od vinara iz komšiluka</span></div>
+        <div class="dish"><span class="dish__name" data-i18n="menu.d10n">Domaće rakije</span><span class="dish__desc" data-i18n="menu.d10d">Da se veče lepo zaokruži</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · STORY -->
+  <section class="story" id="story">
+    <div class="story__media" data-reveal></div>
+    <div class="story__illwrap"><svg class="ill ill--float" style="--o:.92"><use href="#ill-house"/></svg></div>
+    <div class="story__text">
+      <p class="eyebrow" data-reveal data-i18n="story.eyebrow">Od prve vatre</p>
+      <h2 data-reveal style="--d:100ms" data-i18n="story.h2">Stara kuća,<br>topla <span class="em">dobrodošlica</span>.</h2>
+      <p data-reveal style="--d:200ms" data-i18n="story.p1">Zgrada je starija od svih nas. Debeli zidovi, izlizane grede, kamin koji se nikada nije sasvim ohladio. Promenili smo malo šta — dodali tek nekoliko stolica i mnogo dobre hrane.</p>
+      <p data-reveal style="--d:280ms" data-i18n="story.p2">Gostoprimstvo je ovde jednostavno. Dođeš kao gost, odeš kao stalni gost. Vatra odradi pola posla; ostalo je znati kada doneti još jednu flašu.</p>
+      <p class="story__sign" data-reveal style="--d:360ms" data-i18n="story.sign">— Kuća Ember &amp; Table</p>
+    </div>
+  </section>
+
+  <!-- 6 · WINE -->
+  <section class="band band--wine" id="wine">
+    <div class="band__media band__media--wine" data-parallax="0.14"></div>
+    <div class="band__scrim band__scrim--center"></div>
+    <div class="band__inner wrap">
+      <p class="eyebrow" data-reveal data-i18n="wine.eyebrow">Podrum</p>
+      <h2 data-reveal style="--d:120ms" data-i18n="wine.h2">Dobra hrana zaslužuje<br>dobru <span class="em">čašu</span>.</h2>
+      <p class="band__text" data-reveal style="--d:260ms" data-i18n="wine.p">Kratka, poštena lista crvenih — neka iz komšiluka, neka vredna čekanja. Uz svetlost sveća.</p>
+    </div>
+    <svg class="ill band__ill ill--float" style="--o:.5"><use href="#ill-bottle"/></svg>
+  </section>
+
+  <!-- 7 · GARDEN / TERRACE -->
+  <section class="band band--garden" id="garden">
+    <div class="band__media band__media--garden" data-parallax="0.14"></div>
+    <div class="band__scrim"></div>
+    <div class="band__inner wrap">
+      <p class="eyebrow" data-reveal data-i18n="garden.eyebrow">Terasa</p>
+      <h2 data-reveal style="--d:120ms" data-i18n="garden.h2">Duge letnje<br><span class="em">večeri</span>.</h2>
+      <p class="band__text" data-reveal style="--d:260ms" data-i18n="garden.p">Kad vreme dozvoli, večera se seli napolje — pod drveće, u zlatni sat, dokle god traje svetlost.</p>
+    </div>
+    <svg class="ill band__ill ill--float" style="--o:.5; right:var(--pad); bottom:14%; width:clamp(70px,7vw,110px);"><use href="#ill-herb"/></svg>
+  </section>
+
+  <!-- 8 · ATMOSPHERE / PEOPLE -->
+  <section class="band band--people" id="people">
+    <div class="band__media band__media--people" data-parallax="0.12"></div>
+    <div class="band__scrim band__scrim--center"></div>
+    <div class="band__inner wrap">
+      <h2 data-reveal data-i18n="people.h2">Za stolom se<br>dešava <span class="em">priča</span>.</h2>
+    </div>
+  </section>
+
+  <!-- 9 · GALLERY -->
+  <section class="section gallery" id="gallery">
+    <div class="gallery__head" data-reveal>
+      <p class="eyebrow" data-i18n="gallery.eyebrow">Nekoliko kadrova</p>
+      <h2 data-i18n="gallery.h2">Iz naših večeri</h2>
+    </div>
+    <div class="gallery__grid">
+      <figure class="ga" data-reveal><img src="images/fire-grill.jpg" alt="Meat searing over open flame" loading="lazy"></figure>
+      <figure class="gb" data-reveal style="--d:80ms"><img src="images/restaurant-tables.jpg" alt="Warm wooden tables set for the evening" loading="lazy"></figure>
+      <figure class="gc" data-reveal style="--d:120ms"><img src="images/restaurant-door.jpg" alt="Restaurant seen through an open door" loading="lazy"></figure>
+      <figure class="gd" data-reveal style="--d:160ms"><img src="images/grilled-meat.jpg" alt="Grilled meat, plated" loading="lazy"></figure>
+      <figure class="ge" data-reveal style="--d:120ms"><img src="images/wine-marble.jpg" alt="Wine on marble in the cellar" loading="lazy"></figure>
+      <figure class="gf" data-reveal style="--d:160ms"><img src="images/wood-interior.jpg" alt="Historic wooden interior" loading="lazy"></figure>
+      <figure class="gg" data-reveal style="--d:120ms"><img src="images/meat-table.jpg" alt="Grilled meat and vegetables on the table" loading="lazy"></figure>
+      <figure class="gh" data-reveal style="--d:200ms"><img src="images/wine-pour.jpg" alt="Wine being poured" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 10 · RESERVATION -->
+  <section class="reserve" id="reserve">
+    <div class="reserve__media" data-parallax="0.12"></div>
+    <div class="reserve__scrim"></div>
+    <div class="reserve__inner wrap">
+      <svg class="ill reserve__ill ill--float" style="--o:.4"><use href="#ill-plate"/></svg>
+      <p class="eyebrow" data-reveal data-i18n="reserve.eyebrow">Rezervacije</p>
+      <h2 data-reveal style="--d:120ms" data-i18n="reserve.h2">Vaš sto <span class="em">čeka</span>.</h2>
+      <p class="reserve__text" data-reveal style="--d:240ms" data-i18n="reserve.p">Večeri se brzo popune, posebno oko vatre. Rezervišite na vreme i čuvaćemo vam mesto.</p>
+      <a class="btn" href="#reserve" data-reveal style="--d:340ms" data-i18n="reserve.btn">Rezerviši sto <span class="arrow">→</span></a>
+      <div class="reserve__meta" data-reveal style="--d:420ms">
+        <div><span data-i18n="reserve.m1l">Večera</span><b data-i18n="reserve.m1v">Uto – Ned · 18:00 – 24:00</b></div>
+        <div><span data-i18n="reserve.m2l">Telefonom</span><b data-i18n="reserve.m2v">+00 000 000 000</b></div>
+        <div><span data-i18n="reserve.m3l">Nađite nas</span><b data-i18n="reserve.m3v">Stara kuća, negde</b></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 11 · FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">Ember <span class="amp">&amp;</span> Table</div>
+    <ul class="footer__links">
+      <li><a href="#menu" data-i18n="nav.menu">Meni</a></li>
+      <li><a href="#story" data-i18n="nav.story">Priča</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Galerija</a></li>
+      <li><a href="#reserve" data-i18n="nav.reservations">Rezervacije</a></li>
+      <li><a href="#reserve" data-i18n="foot.contact">Kontakt</a></li>
+    </ul>
+  </div>
+  <div class="footer__base">
+    <span data-i18n="foot.copy">© Ember &amp; Table — izmišljena kuća</span>
+    <span data-i18n="foot.tag">Dobra hrana · Dobra vatra · Dobro društvo</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
