@@ -142,7 +142,7 @@ section[id]{ scroll-margin-top:74px; }
 }
 .hero__media{
   position:absolute; inset:-12% 0 -12% 0; z-index:0;
-  background:url("images/hero-interior.jpg") center/cover no-repeat;
+  background:url("hero-interior.jpg") center/cover no-repeat;
   will-change:transform;
 }
 .hero__media::after{
@@ -238,10 +238,10 @@ section[id]{ scroll-margin-top:74px; }
   background-position:center; background-size:cover; background-repeat:no-repeat;
   will-change:transform;
 }
-.band__media--fire{ background-image:url("images/fire-grill.jpg"); }
-.band__media--wine{ background-image:url("images/wine-table.jpg"); }
-.band__media--garden{ background-image:url("images/dinner-night.jpg"); }
-.band__media--people{ background-image:url("images/people-dining.jpg"); }
+.band__media--fire{ background-image:url("fire-grill.jpg"); }
+.band__media--wine{ background-image:url("wine-table.jpg"); }
+.band__media--garden{ background-image:url("dinner-night.jpg"); }
+.band__media--people{ background-image:url("people-dining.jpg"); }
 .band__scrim{
   position:absolute; inset:0; z-index:1;
   background:linear-gradient(180deg, rgba(10,6,4,.5), rgba(10,6,4,.2) 40%, rgba(10,6,4,.72));
@@ -267,7 +267,7 @@ section[id]{ scroll-margin-top:74px; }
 .pin{ position:relative; background:var(--charcoal); }
 .pin__media{ position:sticky; top:0; height:100svh; overflow:hidden; }
 .pin__img{ position:absolute; inset:-8% 0;
-  background:url("images/chef-fire.jpg") center/cover no-repeat;
+  background:url("chef-fire.jpg") center/cover no-repeat;
   transform:scale(1.04); }
 .pin__scrim{ position:absolute; inset:0;
   background:
@@ -320,7 +320,7 @@ section[id]{ scroll-margin-top:74px; }
 }
 .menu__photo{
   grid-row:span 2; align-self:stretch; min-height:100%;
-  background:url("images/meat-table.jpg") center/cover; border-radius:2px;
+  background:url("meat-table.jpg") center/cover; border-radius:2px;
   box-shadow:0 30px 60px -30px rgba(30,18,8,.5);
   position:relative; overflow:hidden;
 }
@@ -345,7 +345,7 @@ section[id]{ scroll-margin-top:74px; }
    ============================================================ */
 .story{ display:grid; grid-template-columns:1fr 1fr; min-height:100svh; position:relative; }
 .story__media{
-  background:url("images/interior-warm.jpg") center/cover; position:relative; overflow:hidden;
+  background:url("interior-warm.jpg") center/cover; position:relative; overflow:hidden;
 }
 .story__media::after{ content:""; position:absolute; inset:0;
   background:linear-gradient(90deg,rgba(12,8,5,.2),rgba(12,8,5,.5)); }
@@ -409,7 +409,7 @@ section[id]{ scroll-margin-top:74px; }
   padding-block:clamp(6rem,18vh,14rem); background:var(--charcoal);
 }
 .reserve__media{ position:absolute; inset:-14% 0 -14% 0; z-index:0;
-  background:url("images/interior-dark.jpg") center/cover; }
+  background:url("interior-dark.jpg") center/cover; }
 .reserve__scrim{ position:absolute; inset:0; z-index:1;
   background:radial-gradient(120% 100% at 50% 45%, rgba(14,9,6,.55), rgba(14,9,6,.9)); }
 .reserve__inner{ position:relative; z-index:3; }
